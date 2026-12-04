@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snelgraveren Product Designer for WooCommerce 1.13.0\n"
+"Project-Id-Version: Snelgraveren Product Designer for WooCommerce 1.13.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/snelgraveren-product-designer\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-21T13:56:11+00:00\n"
+"POT-Creation-Date: 2026-12-04T09:40:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: snelgraveren-product-designer\n"
@@ -70,7 +70,7 @@ msgstr ""
 #: includes/Admin/class-admin.php:86
 #: includes/Admin/views/clipart.php:3
 #: admin/js/template-builder/src/components/settings/SettingsAssets.jsx:281
-#: admin/js/template-builder/src/components/TreePanel.jsx:481
+#: admin/js/template-builder/src/components/TreePanel.jsx:482
 msgid "Clipart"
 msgstr ""
 
@@ -238,8 +238,8 @@ msgid "Nobody"
 msgstr ""
 
 #: includes/Admin/class-designs-page.php:543
-#: includes/Admin/class-export-dashboard.php:74
-#: includes/Admin/class-export-dashboard.php:140
+#: includes/Admin/class-export-dashboard.php:73
+#: includes/Admin/class-export-dashboard.php:139
 #: includes/Admin/class-settings-page.php:164
 msgid "You do not have permission to access this page."
 msgstr ""
@@ -283,17 +283,17 @@ msgid "Start of the design code"
 msgstr ""
 
 #: includes/Admin/class-designs-page.php:629
-#: includes/Admin/class-export-dashboard.php:99
+#: includes/Admin/class-export-dashboard.php:98
 msgid "Filter"
 msgstr ""
 
 #: includes/Admin/class-designs-page.php:635
-#: admin/js/template-builder/src/components/TreePanel.jsx:706
+#: admin/js/template-builder/src/components/TreePanel.jsx:714
 msgid "Preview"
 msgstr ""
 
 #: includes/Admin/class-designs-page.php:636
-#: includes/Admin/class-export-dashboard.php:112
+#: includes/Admin/class-export-dashboard.php:111
 #: includes/Frontend/class-account-designs.php:71
 msgid "Product"
 msgstr ""
@@ -382,48 +382,48 @@ msgstr ""
 msgid "Pro feature"
 msgstr ""
 
+#: includes/Admin/class-export-dashboard.php:28
 #: includes/Admin/class-export-dashboard.php:29
-#: includes/Admin/class-export-dashboard.php:30
 msgid "Production"
 msgstr ""
 
-#: includes/Admin/class-export-dashboard.php:85
+#: includes/Admin/class-export-dashboard.php:84
 msgid "Production — design exports"
 msgstr ""
 
-#: includes/Admin/class-export-dashboard.php:95
+#: includes/Admin/class-export-dashboard.php:94
 msgid "Last"
 msgstr ""
 
-#: includes/Admin/class-export-dashboard.php:97
+#: includes/Admin/class-export-dashboard.php:96
 msgid "days"
 msgstr ""
 
-#: includes/Admin/class-export-dashboard.php:103
+#: includes/Admin/class-export-dashboard.php:102
 msgid "No orders with designs found for this filter."
 msgstr ""
 
-#: includes/Admin/class-export-dashboard.php:111
+#: includes/Admin/class-export-dashboard.php:110
 msgid "Order"
 msgstr ""
 
-#: includes/Admin/class-export-dashboard.php:113
+#: includes/Admin/class-export-dashboard.php:112
 msgid "Notes"
 msgstr ""
 
-#: includes/Admin/class-export-dashboard.php:125
+#: includes/Admin/class-export-dashboard.php:124
 msgid "contains raster images"
 msgstr ""
 
-#: includes/Admin/class-export-dashboard.php:131
+#: includes/Admin/class-export-dashboard.php:130
 msgid "Download selection as ZIP"
 msgstr ""
 
-#: includes/Admin/class-export-dashboard.php:170
+#: includes/Admin/class-export-dashboard.php:167
 msgid "Could not create the export ZIP file."
 msgstr ""
 
-#: includes/Admin/class-export-dashboard.php:226
+#: includes/Admin/class-export-dashboard.php:214
 msgid "No export files could be generated for the selection."
 msgstr ""
 
@@ -787,16 +787,16 @@ msgid "Missing tables: %s"
 msgstr ""
 
 #. translators: %s: database error messages
-#: includes/Admin/class-system-status.php:203
+#: includes/Admin/class-system-status.php:206
 #, php-format
 msgid "Database error: %s"
 msgstr ""
 
-#: includes/Admin/class-system-status.php:208
+#: includes/Admin/class-system-status.php:211
 msgid "Database tables"
 msgstr ""
 
-#: includes/Admin/class-system-status.php:211
+#: includes/Admin/class-system-status.php:214
 msgid "Deactivate and re-activate the plugin to repair the database tables. If they are still missing afterwards, send the database error above to support."
 msgstr ""
 
@@ -1081,6 +1081,48 @@ msgstr ""
 msgid "PDF and SVG export require Snelgraveren Product Designer Pro."
 msgstr ""
 
+#: includes/Export/class-export-manager.php:464
+#: frontend/js/designer/src/utils/viewLabel.js:12
+msgctxt "product side"
+msgid "Front"
+msgstr ""
+
+#: includes/Export/class-export-manager.php:465
+#: frontend/js/designer/src/utils/viewLabel.js:13
+msgctxt "product side"
+msgid "Back"
+msgstr ""
+
+#: includes/Export/class-export-manager.php:466
+#: frontend/js/designer/src/utils/viewLabel.js:14
+msgctxt "product side"
+msgid "Left"
+msgstr ""
+
+#: includes/Export/class-export-manager.php:467
+#: frontend/js/designer/src/utils/viewLabel.js:15
+msgctxt "product side"
+msgid "Right"
+msgstr ""
+
+#: includes/Export/class-export-manager.php:468
+#: frontend/js/designer/src/utils/viewLabel.js:16
+msgctxt "product side"
+msgid "Top"
+msgstr ""
+
+#: includes/Export/class-export-manager.php:469
+#: frontend/js/designer/src/utils/viewLabel.js:17
+msgctxt "product side"
+msgid "Bottom"
+msgstr ""
+
+#: includes/Export/class-export-manager.php:470
+#: frontend/js/designer/src/utils/viewLabel.js:18
+msgctxt "product side"
+msgid "Inside"
+msgstr ""
+
 #: includes/Frontend/class-account-designs.php:43
 #: includes/Frontend/class-account-designs.php:50
 msgid "My designs"
@@ -1153,16 +1195,16 @@ msgstr ""
 msgid "Export Design:"
 msgstr ""
 
-#: includes/Frontend/class-order-integration.php:245
+#: includes/Frontend/class-order-integration.php:247
 msgid "SVG with fonts embedded (editable text)"
 msgstr ""
 
-#: includes/Frontend/class-order-integration.php:247
-#: includes/Frontend/class-order-integration.php:279
+#: includes/Frontend/class-order-integration.php:249
+#: includes/Frontend/class-order-integration.php:281
 msgid "SVG + fonts"
 msgstr ""
 
-#: includes/Frontend/class-order-integration.php:253
+#: includes/Frontend/class-order-integration.php:255
 msgid "Pro: PDF & SVG export"
 msgstr ""
 
@@ -1346,7 +1388,7 @@ msgstr ""
 #: admin/js/template-builder/src/components/settings/SettingsAssets.jsx:137
 #: admin/js/template-builder/src/components/settings/SettingsColors.jsx:107
 #: admin/js/template-builder/src/components/settings/SettingsFonts.jsx:150
-#: admin/js/template-builder/src/components/ZoneForm.jsx:526
+#: admin/js/template-builder/src/components/ZoneForm.jsx:545
 msgid "Cancel"
 msgstr ""
 
@@ -1364,15 +1406,15 @@ msgstr ""
 #: admin/js/template-builder/src/components/settings/SettingsColors.jsx:124
 #: admin/js/template-builder/src/components/TreeNode.jsx:256
 #: admin/js/template-builder/src/components/TreeNode.jsx:257
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:163
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:174
 msgid "Delete"
 msgstr ""
 
 #: admin/js/clipart/src/App.jsx:248
 #: admin/js/design-templates/src/App.jsx:202
 #: admin/js/fonts/src/App.jsx:378
-#: admin/js/template-builder/src/components/TreePanel.jsx:404
-#: admin/js/template-builder/src/components/TreePanel.jsx:427
+#: admin/js/template-builder/src/components/TreePanel.jsx:405
+#: admin/js/template-builder/src/components/TreePanel.jsx:428
 msgid "Loading..."
 msgstr ""
 
@@ -1423,7 +1465,7 @@ msgstr ""
 
 #: admin/js/design-templates/src/App.jsx:63
 #: admin/js/design-templates/src/App.jsx:209
-#: admin/js/template-builder/src/components/TreePanel.jsx:701
+#: admin/js/template-builder/src/components/TreePanel.jsx:709
 #: admin/js/template-builder/src/components/ZoneForm.jsx:218
 msgid "Name"
 msgstr ""
@@ -1599,130 +1641,130 @@ msgstr ""
 msgid "Saved ✓"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1119
+#: admin/js/template-builder/src/components/Canvas.jsx:1153
 msgid "Select Background Image"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1120
-#: admin/js/template-builder/src/components/Canvas.jsx:1372
+#: admin/js/template-builder/src/components/Canvas.jsx:1154
+#: admin/js/template-builder/src/components/Canvas.jsx:1406
 msgid "Set Background"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1321
+#: admin/js/template-builder/src/components/Canvas.jsx:1355
 msgid "Select at least one vector layer to use as a boundary."
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1326
+#: admin/js/template-builder/src/components/Canvas.jsx:1360
 #: admin/js/template-builder/src/components/ZoneForm.jsx:247
 msgid "Boundary"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1343
+#: admin/js/template-builder/src/components/Canvas.jsx:1377
 #, js-format
 msgid "Boundary created. Ignored non-vector layers: %d"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1354
+#: admin/js/template-builder/src/components/Canvas.jsx:1388
 msgid "Enable zone enforcement"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1354
+#: admin/js/template-builder/src/components/Canvas.jsx:1388
 msgid "Disable zone enforcement for free positioning"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1356
+#: admin/js/template-builder/src/components/Canvas.jsx:1390
 msgid "Enforce Zones"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1356
+#: admin/js/template-builder/src/components/Canvas.jsx:1390
 msgid "Free Move"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1362
+#: admin/js/template-builder/src/components/Canvas.jsx:1396
 msgid "Turn the selected vector layer(s) into a boundary"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1364
+#: admin/js/template-builder/src/components/Canvas.jsx:1398
 msgid "Use as Boundary"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1370
+#: admin/js/template-builder/src/components/Canvas.jsx:1404
 msgid "Set background image"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1372
+#: admin/js/template-builder/src/components/Canvas.jsx:1406
 msgid "Change Background"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1378
+#: admin/js/template-builder/src/components/Canvas.jsx:1412
 msgid "Resize and reposition the background image"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1380
+#: admin/js/template-builder/src/components/Canvas.jsx:1414
 msgid "Resize BG"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1387
+#: admin/js/template-builder/src/components/Canvas.jsx:1421
 msgid "Apply background position"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1389
+#: admin/js/template-builder/src/components/Canvas.jsx:1423
 msgid "Done"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1396
+#: admin/js/template-builder/src/components/Canvas.jsx:1430
 msgid "Remove background image"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1398
+#: admin/js/template-builder/src/components/Canvas.jsx:1432
 msgid "Remove BG"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1405
+#: admin/js/template-builder/src/components/Canvas.jsx:1439
 #: frontend/js/designer/src/components/Toolbar.jsx:38
 msgid "Undo (Ctrl+Z)"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1407
+#: admin/js/template-builder/src/components/Canvas.jsx:1441
 msgid "↩ Undo"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1413
+#: admin/js/template-builder/src/components/Canvas.jsx:1447
 #: frontend/js/designer/src/components/Toolbar.jsx:45
 msgid "Redo (Ctrl+Shift+Z)"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1415
+#: admin/js/template-builder/src/components/Canvas.jsx:1449
 msgid "↪ Redo"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1468
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:504
+#: admin/js/template-builder/src/components/Canvas.jsx:1502
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:554
 msgid "Align left"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1469
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:505
+#: admin/js/template-builder/src/components/Canvas.jsx:1503
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:555
 msgid "Align center"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1470
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:506
+#: admin/js/template-builder/src/components/Canvas.jsx:1504
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:556
 msgid "Align right"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1471
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:507
+#: admin/js/template-builder/src/components/Canvas.jsx:1505
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:557
 msgid "Align top"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1472
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:508
+#: admin/js/template-builder/src/components/Canvas.jsx:1506
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:558
 msgid "Align middle"
 msgstr ""
 
-#: admin/js/template-builder/src/components/Canvas.jsx:1473
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:509
+#: admin/js/template-builder/src/components/Canvas.jsx:1507
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:559
 msgid "Align bottom"
 msgstr ""
 
@@ -1828,12 +1870,12 @@ msgid "Element prices"
 msgstr ""
 
 #: admin/js/template-builder/src/components/PricingPanel.jsx:43
-#: admin/js/template-builder/src/components/TreePanel.jsx:330
-#: admin/js/template-builder/src/components/TreePanel.jsx:334
-#: admin/js/template-builder/src/components/TreePanel.jsx:465
-#: admin/js/template-builder/src/components/TreePanel.jsx:664
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:24
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:723
+#: admin/js/template-builder/src/components/TreePanel.jsx:331
+#: admin/js/template-builder/src/components/TreePanel.jsx:335
+#: admin/js/template-builder/src/components/TreePanel.jsx:466
+#: admin/js/template-builder/src/components/TreePanel.jsx:665
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:26
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:773
 #: frontend/js/designer/src/components/tabs/LayersTab.jsx:20
 msgid "Text"
 msgstr ""
@@ -2118,7 +2160,7 @@ msgid "When enabled, customers must save a design before they can add the produc
 msgstr ""
 
 #: admin/js/template-builder/src/components/settings/SettingsGeneral.jsx:27
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:633
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:683
 msgid "Product Color"
 msgstr ""
 
@@ -2239,7 +2281,7 @@ msgid "Unnamed Zone"
 msgstr ""
 
 #: admin/js/template-builder/src/components/TreeNode.jsx:111
-#: admin/js/template-builder/src/components/TreePanel.jsx:694
+#: admin/js/template-builder/src/components/TreePanel.jsx:702
 msgid "Layer"
 msgstr ""
 
@@ -2302,152 +2344,154 @@ msgstr ""
 msgid "Hide"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:170
+#: admin/js/template-builder/src/components/TreePanel.jsx:171
 msgid "Add a boundary first to place layers."
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:219
+#: admin/js/template-builder/src/components/TreePanel.jsx:220
 msgid "Add Boundary"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:221
+#: admin/js/template-builder/src/components/TreePanel.jsx:222
 msgid "+ Add Boundary"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:223
+#: admin/js/template-builder/src/components/TreePanel.jsx:224
 msgid "Saved Boundary"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:350
+#: admin/js/template-builder/src/components/TreePanel.jsx:351
 msgid "Select SVG"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:350
+#: admin/js/template-builder/src/components/TreePanel.jsx:351
 msgid "Select Image"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:351
+#: admin/js/template-builder/src/components/TreePanel.jsx:352
 msgid "Use"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:397
+#: admin/js/template-builder/src/components/TreePanel.jsx:398
 msgid "Back"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:399
+#: admin/js/template-builder/src/components/TreePanel.jsx:400
 msgid "Clipart Library"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:407
+#: admin/js/template-builder/src/components/TreePanel.jsx:408
 msgid "No collections yet."
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:408
+#: admin/js/template-builder/src/components/TreePanel.jsx:409
 msgid "Create one"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:429
+#: admin/js/template-builder/src/components/TreePanel.jsx:430
 msgid "Empty collection."
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:456
+#: admin/js/template-builder/src/components/TreePanel.jsx:457
 msgid "Add Layer"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:473
+#: admin/js/template-builder/src/components/TreePanel.jsx:474
 msgid "Media Library"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:515
-#: admin/js/template-builder/src/components/TreePanel.jsx:523
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:344
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:798
+#: admin/js/template-builder/src/components/TreePanel.jsx:516
+#: admin/js/template-builder/src/components/TreePanel.jsx:524
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:355
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:848
 #: frontend/js/designer/src/components/Toolbar.jsx:100
 msgid "Color"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:600
+#: admin/js/template-builder/src/components/TreePanel.jsx:601
 msgid "Font Size"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:629
+#: admin/js/template-builder/src/components/TreePanel.jsx:630
 #, js-format
 msgid "Raised to %2$d px — this template’s minimum text size is %1$s mm."
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:631
+#: admin/js/template-builder/src/components/TreePanel.jsx:632
 #, js-format
 msgid "Raised to %d px — the smallest size this field accepts."
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:633
+#: admin/js/template-builder/src/components/TreePanel.jsx:634
 #, js-format
 msgid "Minimum %1$s mm (%2$d px), set under Permissions → Text."
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:655
+#: admin/js/template-builder/src/components/TreePanel.jsx:656
 msgid "Customers cannot move this layer."
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:656
+#: admin/js/template-builder/src/components/TreePanel.jsx:657
 msgid "Customers can move this layer."
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:661
+#: admin/js/template-builder/src/components/TreePanel.jsx:662
 msgid "Text Properties"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:669
+#: admin/js/template-builder/src/components/TreePanel.jsx:670
 msgid "Font Family"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:683
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:424
+#: admin/js/template-builder/src/components/TreePanel.jsx:684
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:435
 msgid "Text Align"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:685
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:173
+#: admin/js/template-builder/src/components/TreePanel.jsx:686
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:184
 msgid "Left"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:686
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:174
+#: admin/js/template-builder/src/components/TreePanel.jsx:687
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:185
 msgid "Center"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:687
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:175
+#: admin/js/template-builder/src/components/TreePanel.jsx:688
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:186
 msgid "Right"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:698
+#: admin/js/template-builder/src/components/TreePanel.jsx:694
+#: admin/js/template-builder/src/components/TreePanel.jsx:751
+#: admin/js/template-builder/src/components/ZoneForm.jsx:343
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:488
+msgid "Rotation"
+msgstr ""
+
+#: admin/js/template-builder/src/components/TreePanel.jsx:706
 msgid "Properties"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:710
+#: admin/js/template-builder/src/components/TreePanel.jsx:718
 msgid "Opacity"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:724
+#: admin/js/template-builder/src/components/TreePanel.jsx:732
 msgid "X"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:728
+#: admin/js/template-builder/src/components/TreePanel.jsx:736
 msgid "Y"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:734
+#: admin/js/template-builder/src/components/TreePanel.jsx:742
 msgid "Scale X"
 msgstr ""
 
-#: admin/js/template-builder/src/components/TreePanel.jsx:738
+#: admin/js/template-builder/src/components/TreePanel.jsx:746
 msgid "Scale Y"
-msgstr ""
-
-#: admin/js/template-builder/src/components/TreePanel.jsx:743
-#: admin/js/template-builder/src/components/ZoneForm.jsx:343
-msgid "Rotation"
 msgstr ""
 
 #: admin/js/template-builder/src/components/UpgradePrompt.jsx:9
@@ -2458,55 +2502,58 @@ msgstr ""
 msgid "Upgrade to Pro"
 msgstr ""
 
-#. translators: %d is the view number
-#: admin/js/template-builder/src/components/ViewTabs.jsx:22
-msgid "View"
+#. translators: Name of a side of the product (front, back, ...) — a noun, not the verb "to view". %d: its number (1, 2, ...).
+#: admin/js/template-builder/src/components/ViewTabs.jsx:23
+#: frontend/js/designer/src/utils/viewLabel.js:25
+#, js-format
+msgctxt "product side"
+msgid "View %d"
 msgstr ""
 
-#: admin/js/template-builder/src/components/ViewTabs.jsx:101
+#: admin/js/template-builder/src/components/ViewTabs.jsx:105
 msgid "Double-click to rename"
 msgstr ""
 
-#: admin/js/template-builder/src/components/ViewTabs.jsx:108
+#: admin/js/template-builder/src/components/ViewTabs.jsx:112
 #: admin/js/template-builder/src/components/ZoneForm.jsx:283
 msgid "Remove"
 msgstr ""
 
 #. translators: %s is the view name
-#: admin/js/template-builder/src/components/ViewTabs.jsx:113
+#: admin/js/template-builder/src/components/ViewTabs.jsx:117
 msgid "Remove view"
 msgstr ""
 
-#: admin/js/template-builder/src/components/ViewTabs.jsx:128
+#: admin/js/template-builder/src/components/ViewTabs.jsx:132
 msgid "Add view"
 msgstr ""
 
-#: admin/js/template-builder/src/components/ViewTabs.jsx:130
+#: admin/js/template-builder/src/components/ViewTabs.jsx:134
 msgid "Multiple views require Pro"
 msgstr ""
 
-#: admin/js/template-builder/src/components/ViewTabs.jsx:132
+#: admin/js/template-builder/src/components/ViewTabs.jsx:136
 msgid "+ Add View"
 msgstr ""
 
-#: admin/js/template-builder/src/components/ViewTabs.jsx:143
+#: admin/js/template-builder/src/components/ViewTabs.jsx:147
 msgid "Real width (mm)"
 msgstr ""
 
-#: admin/js/template-builder/src/components/ViewTabs.jsx:156
+#: admin/js/template-builder/src/components/ViewTabs.jsx:160
 msgid "Physical width. Fill this in to show the millimetre ruler and to enable the minimum font size."
 msgstr ""
 
-#: admin/js/template-builder/src/components/ViewTabs.jsx:161
+#: admin/js/template-builder/src/components/ViewTabs.jsx:165
 #, js-format
 msgid "Using %s mm from another view — type a value here to override it for this view only."
 msgstr ""
 
-#: admin/js/template-builder/src/components/ViewTabs.jsx:167
+#: admin/js/template-builder/src/components/ViewTabs.jsx:171
 msgid "Height follows canvas:"
 msgstr ""
 
-#: admin/js/template-builder/src/components/ViewTabs.jsx:168
+#: admin/js/template-builder/src/components/ViewTabs.jsx:172
 msgid "Empty = export uses the 96-DPI pixel size"
 msgstr ""
 
@@ -2629,19 +2676,27 @@ msgstr ""
 msgid "What CUSTOMERS may add here. Leave empty for a holding or boundary zone that only carries your own template artwork — ticking a type makes this zone claim the customer’s elements of that type, which can override your real engraving boundary. You can place your own template layers in any zone regardless of this setting."
 msgstr ""
 
-#: admin/js/template-builder/src/components/ZoneForm.jsx:492
+#: admin/js/template-builder/src/components/ZoneForm.jsx:493
 msgid "Default Font"
 msgstr ""
 
-#: admin/js/template-builder/src/components/ZoneForm.jsx:498
+#: admin/js/template-builder/src/components/ZoneForm.jsx:499
 msgid "Default (Arial)"
 msgstr ""
 
-#: admin/js/template-builder/src/components/ZoneForm.jsx:513
+#: admin/js/template-builder/src/components/ZoneForm.jsx:510
+msgid "Text angle (°)"
+msgstr ""
+
+#: admin/js/template-builder/src/components/ZoneForm.jsx:523
+msgid "Text the customer adds in this zone starts at this angle. Use 90 or 270 for a narrow vertical strip."
+msgstr ""
+
+#: admin/js/template-builder/src/components/ZoneForm.jsx:532
 msgid "Mask SVG URL"
 msgstr ""
 
-#: admin/js/template-builder/src/components/ZoneForm.jsx:525
+#: admin/js/template-builder/src/components/ZoneForm.jsx:544
 msgid "Save Boundary"
 msgstr ""
 
@@ -2736,17 +2791,17 @@ msgstr ""
 msgid "Letter spacing"
 msgstr ""
 
-#: frontend/js/designer/src/components/DesignerCanvas.jsx:1083
-#: frontend/js/designer/src/components/DesignerCanvas.jsx:1155
+#: frontend/js/designer/src/components/DesignerCanvas.jsx:1091
+#: frontend/js/designer/src/components/DesignerCanvas.jsx:1166
 msgid "Your text here"
 msgstr ""
 
-#: frontend/js/designer/src/components/DesignerCanvas.jsx:1211
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:271
+#: frontend/js/designer/src/components/DesignerCanvas.jsx:1223
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:282
 msgid "Your text"
 msgstr ""
 
-#: frontend/js/designer/src/components/DesignerCanvas.jsx:1259
+#: frontend/js/designer/src/components/DesignerCanvas.jsx:1272
 msgid "Photos are not possible on this product (engraving requires vector artwork)."
 msgstr ""
 
@@ -2822,7 +2877,7 @@ msgid "More kinds of text"
 msgstr ""
 
 #: frontend/js/designer/src/components/tabs/AddTab.jsx:85
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:25
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:27
 msgid "Curved text"
 msgstr ""
 
@@ -2831,7 +2886,7 @@ msgid "Add engraving text (single-line font)"
 msgstr ""
 
 #: frontend/js/designer/src/components/tabs/AddTab.jsx:94
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:26
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:28
 msgid "Engraving text"
 msgstr ""
 
@@ -2839,76 +2894,76 @@ msgstr ""
 msgid "Now click on the product where the text should go."
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:27
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:29
 #: frontend/js/designer/src/components/tabs/LayersTab.jsx:22
 msgid "Photo"
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:28
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:30
 #: frontend/js/designer/src/components/tabs/LayersTab.jsx:24
 msgid "Clip art"
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:29
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:31
 #: frontend/js/designer/src/components/tabs/LayersTab.jsx:26
 msgid "Drawing"
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:30
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:32
 #: frontend/js/designer/src/components/tabs/LayersTab.jsx:28
 msgid "Element"
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:84
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:95
 msgid "Select an element to edit its properties"
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:145
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:387
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:156
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:398
 msgid "More options"
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:285
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:296
 msgid "Font"
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:302
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:764
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:313
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:814
 #: frontend/js/designer/src/components/Toolbar.jsx:89
 msgid "Size"
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:390
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:401
 msgid "Style"
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:396
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:397
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:407
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:408
 msgid "Bold"
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:410
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:411
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:421
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:422
 msgid "Italic"
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:514
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:564
 msgid "Position on the product"
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:559
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:609
 msgid "This image is scaled beyond its resolution — the result may look blurry or pixelated. Use a larger image for a sharp result."
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:566
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:616
 msgid "Tint Color"
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:734
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:784
 msgid "Engraving Font"
 msgstr ""
 
-#: frontend/js/designer/src/components/tabs/ElementTab.jsx:734
+#: frontend/js/designer/src/components/tabs/ElementTab.jsx:784
 msgid "single-line"
 msgstr ""
 
@@ -2938,47 +2993,6 @@ msgstr ""
 
 #: frontend/js/designer/src/components/ViewSwitcher.jsx:20
 msgid "Product views"
-msgstr ""
-
-#: frontend/js/designer/src/utils/viewLabel.js:12
-msgctxt "product side"
-msgid "Front"
-msgstr ""
-
-#: frontend/js/designer/src/utils/viewLabel.js:13
-msgctxt "product side"
-msgid "Back"
-msgstr ""
-
-#: frontend/js/designer/src/utils/viewLabel.js:14
-msgctxt "product side"
-msgid "Left"
-msgstr ""
-
-#: frontend/js/designer/src/utils/viewLabel.js:15
-msgctxt "product side"
-msgid "Right"
-msgstr ""
-
-#: frontend/js/designer/src/utils/viewLabel.js:16
-msgctxt "product side"
-msgid "Top"
-msgstr ""
-
-#: frontend/js/designer/src/utils/viewLabel.js:17
-msgctxt "product side"
-msgid "Bottom"
-msgstr ""
-
-#: frontend/js/designer/src/utils/viewLabel.js:18
-msgctxt "product side"
-msgid "Inside"
-msgstr ""
-
-#. translators: %d: number of the product view (1, 2, ...)
-#: frontend/js/designer/src/utils/viewLabel.js:25
-#, js-format
-msgid "View %d"
 msgstr ""
 
 #: blocks/designer/block.json

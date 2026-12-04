@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _x, sprintf } from '@wordpress/i18n';
 import useTemplateStore from '../store/useTemplateStore';
 import ImportLightBurn from './ImportLightBurn';
 import { resolveWidthMm } from '../../../../../shared/js/rulerTicks';
@@ -18,8 +18,11 @@ export default function ViewTabs() {
 
   const handleAdd = () => {
     addView({
-      /* translators: %d is the view number */
-      name:            `${ __( 'View', 'snelgraveren-product-designer' ) } ${views.length + 1}`,
+      name:            sprintf(
+        /* translators: Name of a side of the product (front, back, ...) — a noun, not the verb "to view". %d: its number (1, 2, ...). */
+        _x( 'View %d', 'product side', 'snelgraveren-product-designer' ),
+        views.length + 1
+      ),
       canvas_width:         800,
       canvas_height:        600,
       background_url: '',

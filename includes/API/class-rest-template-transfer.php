@@ -318,6 +318,16 @@ class RestTemplateTransfer {
                 $zone['svg_markup'] = $clean_markup($zone['svg_markup']);
             }
             // Reference outline: same rule as RestTemplates — plain path data or nothing.
+            // Starting angle for customer-added text (zone form → "Text
+            // angle"): whole degrees 0–359, anything else dropped.
+            if (is_array($zone) && array_key_exists('text_angle', $zone)) {
+                if (is_numeric($zone['text_angle'])) {
+                    $zone['text_angle'] = ((int) round((float) $zone['text_angle']) % 360 + 360) % 360;
+                } else {
+                    unset($zone['text_angle']);
+                }
+            }
+
             if (is_array($zone) && array_key_exists('export_outline', $zone)) {
                 $outline = \Snelgraveren\ProductDesigner\Export\ReferenceOutline::sanitize_outline($zone['export_outline']);
                 if ($outline === null) {

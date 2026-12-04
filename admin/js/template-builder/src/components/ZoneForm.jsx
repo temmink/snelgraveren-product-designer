@@ -487,6 +487,7 @@ export default function ZoneForm({ initialData = {}, onSubmit, onCancel, onChang
           ? allFonts.filter((f) => allowedFonts.includes(f.family))
           : allFonts;
         return (
+          <>
           <div className="pf-zone-form__row">
             <label className="pf-zone-form__label">
               { __( 'Default Font', 'snelgraveren-product-designer' ) }
@@ -504,6 +505,24 @@ export default function ZoneForm({ initialData = {}, onSubmit, onCancel, onChang
               </select>
             </label>
           </div>
+          <div className="pf-zone-form__row">
+            <label className="pf-zone-form__label">
+              { __( 'Text angle (°)', 'snelgraveren-product-designer' ) }
+              <input
+                type="number" min="0" max="359" step="1"
+                value={data.text_angle ?? 0}
+                onChange={(e) => {
+                  const v = parseInt(e.target.value, 10);
+                  set('text_angle', Number.isFinite(v) ? ((v % 360) + 360) % 360 : 0);
+                }}
+                className="pf-zone-form__input"
+              />
+            </label>
+          </div>
+          <p className="pf-zone-form__hint">
+            { __( 'Text the customer adds in this zone starts at this angle. Use 90 or 270 for a narrow vertical strip.', 'snelgraveren-product-designer' ) }
+          </p>
+          </>
         );
       })()}
 

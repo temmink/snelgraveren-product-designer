@@ -4,7 +4,7 @@ Tags: woocommerce, product designer, personalization, engraving, customizer
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.13.1
+Stable tag: 1.13.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,9 @@ No other external services are used. Design exports (PDF/PNG/SVG) are rendered e
 
 == Upgrade Notice ==
 
+= 1.13.2 =
+Rotated template texts now show at their angle for customers. Text can be rotated to an exact angle and the rotate handle snaps to 15°; a zone can set the angle new customer text starts at.
+
 = 1.13.1 =
 Fixes the scale of a product side without its own width in the LightBurn and PDF exports, font names LightBurn could not find, and names every export file after order, side and product.
 
@@ -173,6 +176,12 @@ Fixes design saves failing with "No route was found matching the URL and request
 Fixes the second, dead "Customize Product" button on phones for products in modal display mode.
 
 == Changelog ==
+
+= 1.13.2 =
+* Fix: a text layer you rotated in the template builder (for example 90° for a narrow vertical engraving strip) showed up horizontal in the customer designer, and went back to horizontal in the template builder after reloading. The angle was saved but never applied. Rotated template texts now show at their angle everywhere, in templates made before this update too.
+* New: a "Text angle" setting per zone. Text the customer adds in that zone starts at this angle, so on a vertical strip it no longer starts across the strip.
+* New: text has a Rotation field in the template builder (text properties) and in the customer designer (Edit → More options), for an exact angle. The text turns about its centre. Hidden for customers when the template does not allow rotation or the text is pinned.
+* Change: dragging the rotate handle of a text now snaps to 15° steps (0°, 15° … 90° …), so a straight or upright text is easy to get exactly right. Hold Shift while starting the drag to rotate freely. Images and SVGs rotate as before.
 
 = 1.13.1 =
 * Fix: a product side without its own "Real width (mm)" (the back of the dog tags) uses the width of another side in the designer, but the exports used the 96-DPI pixel size for it. In LightBurn the reference outline of that side came out about 209 mm wide around text laid out at 38 mm, and the PDF page of that side had the wrong size too. The exports now use the same width as the designer, also for orders placed before this update. The template builder no longer says such a side is exported at the 96-DPI size.

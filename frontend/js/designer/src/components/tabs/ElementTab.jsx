@@ -4,6 +4,8 @@ import { cache as fabricCache } from 'fabric';
 import useDesignerStore from '../../store/useDesignerStore';
 import { alignElement } from '../../../../../../shared/js/alignElement';
 import { governingZoneIndex } from '../../../../../../shared/js/zoneSelection';
+import AngleField from '../../../../../../shared/js/AngleField.jsx';
+import { rotateAroundCenter } from '../../../../../../shared/js/textRotation';
 import ImageFilters from '../ImageFilters';
 import CurvedTextProperties from '../CurvedTextProperties';
 import { renderHersheyText, ENGRAVING_FONTS } from '../../utils/hersheyFonts';
@@ -61,8 +63,17 @@ export default function ElementTab() {
   );
   // A text the merchant pinned in place can be rewritten and restyled, not
   // moved or removed — so no position buttons and no delete for it.
+  // The exact angle, for text the customer may rotate (the rotate handle
+  // snaps to 15° steps — shared/js/textRotation.js).
+  const textLike = type === 'text' || type === 'curved-text' || type === 'engraving-text';
+  const canRotate = textLike && permissions.text?.rotate !== false && fabricObj?.lockRotation !== true;
   const position = selectedObject && !pinned
-    ? <AlignmentButtons fabricObj={fabricObj} template={template} currentViewIndex={currentViewIndex} snapshotView={snapshotView} />
+    ? (
+      <>
+        <AlignmentButtons fabricObj={fabricObj} template={template} currentViewIndex={currentViewIndex} snapshotView={snapshotView} />
+        {canRotate && <TextAngleField fabricObj={fabricObj} />}
+      </>
+    )
     : null;
 
   return (
@@ -445,6 +456,45 @@ function TextProperties({ fabricObj, perms, globalConfig, snapshotView, currentV
         {children}
       </details>
     </div>
+  );
+}
+
+/**
+ * Angle of the selected text, in degrees. Follows the rotate handle while the
+ * customer drags it; a typed angle turns the text about its centre and then
+ * fires object:modified — the same event as letting go of the handle, so the
+ * zone settle, the snapshot and the undo step all happen exactly as they do
+ * for a drag.
+ */
+function TextAngleField({ fabricObj }) {
+  const [angle, setAngle] = useState(fabricObj?.angle || 0);
+
+  useEffect(() => {
+    setAngle(fabricObj?.angle || 0);
+    const canvas = fabricObj?.canvas;
+    if (!canvas) return undefined;
+    const follow = (e) => { if (e.target === fabricObj) setAngle(fabricObj.angle || 0); };
+    canvas.on('object:rotating', follow);
+    canvas.on('object:modified', follow);
+    return () => {
+      canvas.off('object:rotating', follow);
+      canvas.off('object:modified', follow);
+    };
+  }, [fabricObj]);
+
+  return (
+    <AngleField
+      className="pf-element__field"
+      label={<span>{__('Rotation', 'snelgraveren-product-designer')}</span>}
+      value={angle}
+      onCommit={(next) => {
+        const canvas = fabricObj.canvas;
+        rotateAroundCenter(fabricObj, next);
+        canvas?.fire('object:modified', { target: fabricObj });
+        canvas?.requestRenderAll();
+        setAngle(fabricObj.angle || 0);
+      }}
+    />
   );
 }
 

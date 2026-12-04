@@ -8,6 +8,7 @@ import { placeZoneBoundary } from '../../../../../shared/js/zoneOutline';
 import { clampObjectDuringMove, settleObjectInZone } from '../../../../../shared/js/zoneClamp';
 import { mergeLayersToBoundary } from '../utils/mergeLayersToBoundary';
 import MmRuler from '../../../../../shared/js/MmRuler.jsx';
+import { installTextRotationSnap, rotateAroundCenter, normalizeAngle } from '../../../../../shared/js/textRotation';
 import { resolveWidthMm } from '../../../../../shared/js/rulerTicks';
 import { textMinScaleLimit } from '../../../../../shared/js/fontSizeLimits';
 import { installTextPlaceholders, syncTextPlaceholders } from '../../../../../shared/js/textPlaceholder';
@@ -283,6 +284,8 @@ export default function Canvas() {
       enableRetinaScaling: false,
     });
     fabricRef.current = canvas;
+    // Text rotates in 15° steps (Shift = free) — shared/js/textRotation.js.
+    installTextRotationSnap(canvas);
     // Zone shapes are rendered by the real-time zone sync effect below.
     // Text layers are rendered by the real-time layer sync effect below.
 
@@ -653,12 +656,25 @@ export default function Canvas() {
         const anchor = textAnchor(layer);
 
         if (existing) {
+          // An angle typed in the layer panel arrives as an angle-only change:
+          // the stored position is still the one the object sits at. Turn
+          // that into a rotation about the text's CENTRE (what the handle
+          // does) and persist the new position through object:modified below.
+          // When the position changed too (undo, import, align), the stored
+          // values already belong together and are applied as they are.
+          const targetAngle = normalizeAngle(layer.angle);
+          const angleOnly = normalizeAngle(existing.angle) !== targetAngle
+            && Math.round(existing.left) === Math.round(anchor.left)
+            && Math.round(existing.top) === Math.round(anchor.top)
+            && existing.originX === anchor.originX
+            && existing.originY === anchor.originY;
           existing.set({
             text:       layer.text || '',
             left:       anchor.left,
             top:        anchor.top,
             originX:    anchor.originX,
             originY:    anchor.originY,
+            angle:      angleOnly ? (existing.angle || 0) : targetAngle,
             fontSize:   layer.fontSize   || 24,
             fontFamily,
             fill:       layer.fill       || '#000000',
@@ -674,6 +690,23 @@ export default function Canvas() {
           existing.setCoords();
           existing.data = { ...existing.data, layerIndex: layer._layerIndex, zoneIndex: layer._zoneIndex };
           applyClipAndClamp(existing, layer);
+          if (angleOnly) {
+            rotateAroundCenter(existing, targetAngle);
+            // Same path as letting go of the rotate handle: settle into the
+            // zone, record history, write left/top/angle back to the layer.
+            // DEFERRED: this effect runs in the same commit in which React
+            // re-registers the persist handler (its effect depends on
+            // `zones`, which this very change replaced), so a synchronous
+            // fire reached no persist listener — the new position was lost
+            // and the next sync put the text back at its old left/top,
+            // rotated round its corner (measured on staging, 2026-12).
+            const rotated = existing;
+            setTimeout(() => {
+              if (fabricRef.current === canvas && canvas.getObjects().includes(rotated)) {
+                canvas.fire('object:modified', { target: rotated });
+              }
+            }, 0);
+          }
           // fontFamily/fontSize may reference a face that hasn't finished
           // loading yet (e.g. right after picking a new font in the
           // sidebar) — re-measure once it's confirmed loaded so the
@@ -685,6 +718,7 @@ export default function Canvas() {
             top:        anchor.top,
             originX:    anchor.originX,
             originY:    anchor.originY,
+            angle:      Number(layer.angle) || 0,
             fontSize:   layer.fontSize   || 24,
             fontFamily,
             fill:       layer.fill       || '#000000',

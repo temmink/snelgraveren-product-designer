@@ -12,6 +12,7 @@ import { clipartApi } from '../api/templateApi';
 import { isLayerLockedForCustomer } from '../../../../../shared/js/layerLockForCustomer';
 import { fontSizeInputFloorPx, clampFontSizePx } from '../../../../../shared/js/fontSizeLimits';
 import { resolveWidthMm } from '../../../../../shared/js/rulerTicks';
+import AngleField from '../../../../../shared/js/AngleField.jsx';
 
 export default function TreePanel() {
   const {
@@ -687,6 +688,13 @@ function LayerDetail({ layer, onChange }) {
             <option value="right">{ __( 'Right', 'snelgraveren-product-designer' ) }</option>
           </select>
         </label>
+        {/* Exact angle; the canvas turns it into a rotation about the text's
+            centre (Canvas.jsx layer sync, shared/js/textRotation.js). */}
+        <AngleField
+          label={ __( 'Rotation', 'snelgraveren-product-designer' ) }
+          value={layer.angle || 0}
+          onCommit={(angle) => onChange({ angle })}
+        />
       </div>
     );
   }

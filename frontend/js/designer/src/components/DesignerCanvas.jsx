@@ -9,6 +9,7 @@ import useCanvasScale from '../hooks/useCanvasScale';
 import useIsMobile from '../hooks/useIsMobile';
 import { defaultElementColor } from '../utils/elementColors';
 import { findFreeSpot } from '../utils/freeSpot';
+import { zoneTextAngle, rotatedBoxSize } from '../utils/zoneTextAngle';
 import { applyCurve } from '../utils/curvedText';
 import useCanvasHistory, { beginHistorySettling, endHistorySettling } from '../hooks/useCanvasHistory';
 import { filterFabricJson } from '../utils/fabricJson';
@@ -19,6 +20,7 @@ import { zoneClips, firstZoneForCustomerType, zoneAtPointForCustomerType, govern
 import { minFontSizePx, textMinScaleLimit } from '../../../../../shared/js/fontSizeLimits';
 import { isLayerLockedForCustomer, customerLockProps } from '../../../../../shared/js/layerLockForCustomer';
 import MmRuler from '../../../../../shared/js/MmRuler.jsx';
+import { installTextRotationSnap } from '../../../../../shared/js/textRotation';
 import { resolveWidthMm } from '../../../../../shared/js/rulerTicks';
 import { resolveTextAnchor } from '../../../../../shared/js/textAnchor';
 import { ensureFontMeasured } from '../../../../../shared/js/ensureFontMeasured';
@@ -376,6 +378,8 @@ export default function DesignerCanvas() {
       enableRetinaScaling: false,
     });
     fabricRef.current = canvas;
+    // Text rotates in 15° steps (Shift = free) — shared/js/textRotation.js.
+    installTextRotationSnap(canvas);
     setFabricCanvasRef(canvas);
     // Publish the STABLE applyPermissionsRef object (identity never changes,
     // only .current does — see the store comment) so Toolbar's sibling
@@ -599,6 +603,10 @@ export default function DesignerCanvas() {
             top:        anchor.top,
             originX:    anchor.originX,
             originY:    anchor.originY,
+            // The merchant's rotation (e.g. 90° for a vertical engraving
+            // strip). It was never passed, so a rotated template text came
+            // out horizontal for every customer (wp.org support, 2026-12).
+            angle:      Number(layer.angle) || 0,
             fontSize:   layer.fontSize   || 24,
             fontFamily: layer.fontFamily || 'Arial',
             fill:       layer.fill       || '#000000',
@@ -1085,6 +1093,7 @@ export default function DesignerCanvas() {
       top:        zone ? zone.y + zone.height / 2 : canvasHeight / 2,
       originX:    'center',
       originY:    'center',
+      angle:      zoneTextAngle(zone),
       fontFamily: defaultFont,
       fontSize:   Math.max(24, Math.ceil(minPx)),
       fill:       defaultElementColor(globalConfig),
@@ -1106,8 +1115,10 @@ export default function DesignerCanvas() {
         return !d.isZone && !d.isZoneOverlay && !d.isBackground;
       })
       .map((o) => o.getBoundingRect());
+    // The room it takes on the canvas, which for a zone text angle of 90° is
+    // tall and narrow rather than wide.
     const spot = findFreeSpot(
-      { width: text.getScaledWidth(), height: text.getScaledHeight() },
+      rotatedBoxSize(text.getScaledWidth(), text.getScaledHeight(), text.angle || 0),
       zone
         ? { left: zone.x, top: zone.y, width: zone.width, height: zone.height }
         : { left: 0, top: 0, width: canvasWidth, height: canvasHeight },
@@ -1162,6 +1173,7 @@ export default function DesignerCanvas() {
         top:        zone ? zone.y + zone.height / 2 : canvasHeight / 2,
         originX:    'center',
         originY:    'center',
+        angle:      zoneTextAngle(zone),
         fontFamily: defaultFont,
         fontSize: 24,
         fill: defaultElementColor(globalConfig),
@@ -1218,6 +1230,7 @@ export default function DesignerCanvas() {
       const path = new FabricPath(d, {
         left: ptr.x,
         top: ptr.y,
+        angle: zoneTextAngle(zoneIdx >= 0 ? zones[zoneIdx] : null),
         fill: '',
         stroke: defaultElementColor(globalConfig),
         strokeWidth: 1.5,
@@ -1250,7 +1263,7 @@ export default function DesignerCanvas() {
       canvas.off('mouse:down', onClick);
       canvas.defaultCursor = 'default';
     };
-  }, [activeTool, currentViewIndex, findZoneForPoint, applyPermissions, applyZoneClip, settleIntoZone, snapshotView, setActiveTool]);
+  }, [activeTool, currentViewIndex, zones, findZoneForPoint, applyPermissions, applyZoneClip, settleIntoZone, snapshotView, setActiveTool]);
 
   // ── Tool: add-image / add-svg via file input ──────────────────────────────
 

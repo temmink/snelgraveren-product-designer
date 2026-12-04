@@ -21,8 +21,8 @@ const STOCK_NAMES = {
 export function viewLabel(view, index) {
   const name = String(view?.name ?? '').trim();
   if (name === '') {
-    /* translators: %d: number of the product view (1, 2, ...) */
-    return sprintf(__('View %d', 'snelgraveren-product-designer'), index + 1);
+    /* translators: Name of a side of the product (front, back, ...) — a noun, not the verb "to view". %d: its number (1, 2, ...). */
+    return sprintf(_x('View %d', 'product side', 'snelgraveren-product-designer'), index + 1);
   }
   const stock = STOCK_NAMES[name.toLowerCase()];
   return stock ? stock() : name;
