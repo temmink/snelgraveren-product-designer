@@ -26,6 +26,7 @@
    - [Allowed Element Types](#allowed-element-types)
    - [SVG Boundaries](#svg-boundaries)
    - [Default Fonts per Zone](#default-fonts-per-zone)
+   - [Text Angle per Zone](#text-angle-per-zone)
 7. [Permissions](#permissions)
 8. [Pricing](#pricing)
    - [Per-Element Pricing](#per-element-pricing)
@@ -243,7 +244,7 @@ Layers are pre-placed design elements inside zones. They appear on the canvas wh
 **Layer properties:**
 - Name (display label in the tree panel)
 - Position (X, Y coordinates on the canvas)
-- For text: content, font family, font size, fill color
+- For text: content, font family, font size, fill color, **rotation** (0–359°). Type an exact angle, or drag the round handle on the canvas: text snaps to steps of 15° (hold Shift while you start dragging to rotate freely). The text turns about its centre, and customers see it at that angle.
 - For image/SVG: source URL, scaleX, scaleY, rotation angle
 - Locked — the customer cannot move, resize, rotate or delete the layer. A locked **text** stays editable: the customer can still change its words, font, size and colour (it is your example, pinned in place for them to replace). A locked image or SVG cannot be touched at all.
 - Visible (can be hidden from customers)
@@ -326,6 +327,12 @@ This is particularly useful for products like dog tags or keychains where the pr
 ### Default Fonts per Zone
 
 When a zone allows text elements, you can set a **Default Font** for that zone. When a customer adds a text element to this zone, it will use this font by default. The dropdown shows all globally allowed fonts (or all available fonts if no specific fonts are configured in Settings).
+
+### Text Angle per Zone
+
+Below the default font, **Text angle (°)** sets the angle (0–359) at which text the customer adds in this zone starts. Use 90 or 270 for a narrow vertical strip — for example the engraving strip along the side of a cutting board — so a new text does not start across the strip. The customer can still rotate it if the template allows rotation. Your own template text layers keep the rotation you gave them.
+
+For such a strip, also set the zone's behaviour to **Restrict**: *Clip* only hides what falls outside the shape; it does not stop the customer dragging text off the strip.
 
 ---
 
@@ -656,7 +663,7 @@ The customer guide (`docs/user-guide.md`) describes the designer screen by scree
 1. **Product options** — for a variable product the customer chooses size, colour and so on inside the designer. These are WooCommerce's own options, kept in step with the product page; options that are sold out in the chosen combination are marked and cannot be picked.
 2. **Sides** — Front / Back buttons, shown only when the template has more than one view. A view the customer never opens is not part of the saved design.
 3. **Add tab** (where the designer opens) — *Add text* and *Add image* (one upload button for photos and SVG; what it accepts follows the zone's allowed types and the vector-only setting). Curved and engraving text sit under *More kinds of text*.
-4. **Edit tab** — the selected element: its text in a text field, font, size, colour; style, text alignment and position under *More options*.
+4. **Edit tab** — the selected element: its text in a text field, font, size, colour; style, text alignment, position and — for text the customer may rotate — the exact **rotation** under *More options*.
 5. **Layers tab** — a list of the customer's elements, for picking one that lies under another.
 
 Elements are constrained by:
@@ -666,7 +673,7 @@ Elements are constrained by:
 - Grid snapping (if enabled).
 - Maximum character limits (if configured).
 
-A new text starts in the zone's default font (else the first allowed font) and in the first allowed element colour, on a free spot in the first zone that accepts text.
+A new text starts in the zone's default font (else the first allowed font), at the zone's text angle, and in the first allowed element colour, on a free spot in the first zone that accepts text. Dragging a text's rotate handle snaps to 15° steps (Shift = free rotation).
 
 ### Example Texts
 

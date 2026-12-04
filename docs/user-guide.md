@@ -140,6 +140,7 @@ Under **More options**:
 | **Style** | Bold and italic. |
 | **Text alignment** | Left, centre or right — matters for text of several lines. |
 | **Position on the product** | Move the element to the left, centre, right, top, middle or bottom of its area. |
+| **Rotation** | Turn a text to an exact angle, for example 90 for text that runs upwards. Type the number and press Enter. Not shown when the shop has switched rotating off for the product. |
 
 **Delete** removes the element.
 
@@ -149,7 +150,7 @@ For a photo or clip art you may see a tint colour and, if the shop enabled them,
 
 - **Move** — drag the element.
 - **Resize** — drag a corner.
-- **Rotate** — drag the round handle above the element.
+- **Rotate** — drag the round handle above the element. A text turns in steps of 15°, so it is easy to get it exactly straight or upright; hold Shift while you start dragging to turn it freely.
 
 A shop can switch resizing or rotating off for a product.
 
