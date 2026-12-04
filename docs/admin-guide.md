@@ -1,6 +1,6 @@
-# ProductForge for WooCommerce — Administrator Guide
+# Snelgraveren Product Designer for WooCommerce — Administrator Guide
 
-> This comprehensive guide is for **shop administrators** who configure ProductForge templates, manage the design system, and handle orders with customized products.
+> This comprehensive guide is for **shop administrators** who configure Product Designer templates, manage the design system, and handle orders with customized products.
 
 ---
 
@@ -42,6 +42,7 @@
    - [Color Palettes](#color-palettes)
    - [Font Picker](#font-picker)
    - [Custom Fonts](#custom-fonts)
+   - [Font Groups](#font-groups)
    - [Clip Art Library](#clip-art-library)
    - [Image Upload Restrictions](#image-upload-restrictions)
 10. [Design Templates](#design-templates)
@@ -52,30 +53,41 @@
 12. [Display Modes](#display-modes)
 13. [The Frontend Designer](#the-frontend-designer)
     - [How Customers Use the Designer](#how-customers-use-the-designer)
-    - [Auto-Save Before Cart](#auto-save-before-cart)
+    - [Example Texts](#example-texts)
+    - [Saving and Adding to Cart](#saving-and-adding-to-cart)
+    - [One Design, One Cart Line](#one-design-one-cart-line)
+    - [Ordered Designs Do Not Change](#ordered-designs-do-not-change)
     - [Mobile Behavior](#mobile-behavior)
+    - [Caching](#caching)
+    - [Translations](#translations)
 14. [WooCommerce Integration](#woocommerce-integration)
     - [Cart Integration](#cart-integration)
     - [Order Processing](#order-processing)
     - [Design Surcharges](#design-surcharges)
-15. [Export System](#export-system)
+15. [The Designs Page](#the-designs-page)
+16. [Proofs and Approval (Pro)](#proofs-and-approval-pro)
+17. [Plugin Settings](#plugin-settings)
+18. [Export System](#export-system)
+    - [Pre-Rendered Export Pipeline](#pre-rendered-export-pipeline)
     - [PDF Export](#pdf-export)
     - [PNG Export](#png-export)
-    - [SVG Export](#svg-export)
+    - [SVG Export (Pro)](#svg-export-pro)
+    - [LightBurn Export (Pro)](#lightburn-export-pro)
     - [Auto-Export on Order Status](#auto-export-on-order-status)
+    - [Production Dashboard](#production-dashboard)
     - [Managing Exports](#managing-exports)
-16. [Database Reference](#database-reference)
-17. [REST API Reference](#rest-api-reference)
-18. [Security](#security)
-19. [File Storage](#file-storage)
-20. [Development & Build](#development--build)
-21. [Troubleshooting](#troubleshooting)
+19. [Database Reference](#database-reference)
+20. [REST API Reference](#rest-api-reference)
+21. [Security](#security)
+22. [File Storage](#file-storage)
+23. [Development & Build](#development--build)
+24. [Troubleshooting](#troubleshooting)
 
 ---
 
 ## Overview
 
-ProductForge is a WooCommerce plugin that adds a drag-and-drop product designer to your store. Customers can personalize products with text, images, and SVG graphics within zones that you define. The plugin handles the full lifecycle: template design, frontend customization, cart/order integration, and production-ready exports.
+Snelgraveren Product Designer is a WooCommerce plugin that adds a drag-and-drop product designer to your store. Customers can personalize products with text, images, and SVG graphics within zones that you define. The plugin handles the full lifecycle: template design, frontend customization, cart/order integration, and production-ready exports.
 
 **Key capabilities:**
 - Multi-view templates (e.g. front and back of a product)
@@ -87,7 +99,10 @@ ProductForge is a WooCommerce plugin that adds a drag-and-drop product designer 
 - Font picker with Google Fonts and custom font upload
 - Clip art library with admin-managed SVG collections
 - SVG boundary shapes with optional customer-editable fill color
-- Production exports: PDF (TCPDF), PNG (Imagick), SVG
+- Production exports: PNG, and with Pro PDF, SVG, SVG + fonts and LightBurn (`.lbrn2`), each with the product outline as a reference
+- LightBurn import: turn a LightBurn project into a template (Pro)
+- Proofs: send a design to a customer to approve before they order (Pro)
+- Font groups: named sets of fonts you pick per template
 - Full WooCommerce integration (cart thumbnails, surcharges, order meta, HPOS compatible)
 
 ---
@@ -112,13 +127,13 @@ ProductForge is a WooCommerce plugin that adds a drag-and-drop product designer 
    - Adds a **Product Designer** menu item to the WordPress admin sidebar.
 
 ### HPOS Compatibility
-ProductForge declares compatibility with WooCommerce High-Performance Order Storage (HPOS). It works with both the legacy `wp_posts`-based order storage and the new `wp_wc_orders` table.
+Product Designer declares compatibility with WooCommerce High-Performance Order Storage (HPOS). It works with both the legacy `wp_posts`-based order storage and the new `wp_wc_orders` table.
 
 ---
 
 ## Architecture Overview
 
-ProductForge uses a **pure custom database** approach — no Custom Post Types. All data is stored in `wp_pf_*` tables for performance, schema control, and clean separation from WordPress content.
+Product Designer uses a **pure custom database** approach — no Custom Post Types. All data is stored in `wp_pf_*` tables for performance, schema control, and clean separation from WordPress content.
 
 | Component | Technology |
 |-----------|-----------|
@@ -129,9 +144,9 @@ ProductForge uses a **pure custom database** approach — no Custom Post Types. 
 | Build System | Vite (single config, four entry points) |
 | Canvas Engine | Fabric.js 6.x |
 | State Management | Zustand (both admin and frontend) |
-| PHP Autoloading | PSR-4 (`ProductForge\` namespace) |
-| Database | Custom tables with InnoDB, foreign keys, prepared statements — 11 tables |
-| Licensing | Freemius SDK (premium feature gates via `ProductForge::has_feature()`) |
+| PHP Autoloading | PSR-4 (`Snelgraveren\ProductDesigner\` namespace) |
+| Database | Custom tables with InnoDB, foreign keys, prepared statements — 13 tables |
+| Licensing | Freemius SDK (premium feature gates via `Plugin::has_feature()`) |
 | Export Pipeline | Browser-rendered source (SVG or PNG data URL) stored per view; server assembles PDF via TCPDF and rasterizes SVG via `rsvg-convert`/Imagick when needed |
 
 ### Plugin File Structure
@@ -162,7 +177,7 @@ ProductDesigner/
 
 ### Creating a Template
 
-1. Navigate to **ProductForge → Templates** in the WordPress admin.
+1. Navigate to **Product Designer → Templates** in the WordPress admin.
 2. Click **New Template** (or **Nieuw Toevoegen**).
 3. Enter a template title.
 4. The template builder opens with a blank canvas and one default view.
@@ -224,7 +239,7 @@ The canvas is a Fabric.js editor where you visually design the product template.
 
 ### Zones
 
-Zones are the core concept of ProductForge. They define **where** customers can place design elements and **what rules** apply.
+Zones are the core concept of Product Designer. They define **where** customers can place design elements and **what rules** apply.
 
 Every element a customer places must belong to a zone. Zones control:
 - Which element types are allowed (text, image, SVG).
@@ -518,7 +533,8 @@ Controls which fonts are available to customers.
 | Setting | Description |
 |---------|-------------|
 | **Enable font picker** | Master toggle. When off, customers cannot change fonts. |
-| **Allowed fonts** | The specific fonts available to customers. Add fonts from the dropdown; remove them by clicking ×. |
+| **Font groups** | Groups of fonts made on the **Fonts** page (see [Font Groups](#font-groups)). Every font in a ticked group is available. |
+| **Individual fonts** | Single fonts available to customers, on top of the groups. Add fonts from the dropdown; remove them by clicking ×. |
 
 **Available font sources:**
 
@@ -528,7 +544,7 @@ Controls which fonts are available to customers.
 | **Google Fonts** | 31 | Roboto, Open Sans, Lato, Montserrat, Poppins, Dancing Script, Pacifico, etc. |
 | **Custom uploaded fonts** | Variable | Any .woff2, .woff, or .ttf file you upload |
 
-Google Fonts are loaded on-demand — only the fonts you add to the allowed list are loaded for customers.
+Google Fonts are loaded on-demand — only the fonts the template allows are loaded for customers.
 
 **If no fonts are selected** (the allowed list is empty), a warning is shown. If fonts_enabled is true but no fonts are configured, the font dropdown will not appear for customers.
 
@@ -546,13 +562,24 @@ Upload your own font files for use in the designer.
 **Multiple files per family:** You can upload separate files for regular and bold weights of the same family. Upload them one at a time — they will be grouped under the same family name.
 
 **Custom fonts in exports:**
-- **SVG export**: Custom fonts are embedded as base64 `@font-face` within `<defs>`.
-- **PDF export**: Custom fonts are registered with TCPDF for embedding.
-- **PNG export**: Custom fonts are loaded for rendering.
+- **PNG and PDF**: the design is rendered in the customer's browser, with the font, when the design is saved — the font does not have to exist on the server.
+- **SVG**: every letter is converted to an outline, so no font is needed to open or cut it.
+- **SVG + fonts**: the fonts are embedded in the file (`@font-face`), so the text stays editable.
+- **LightBurn**: the text stays editable and refers to the font by name — install the same font on the computer that runs LightBurn.
 
 **Deleting a custom font:** Click the × button next to the font family in the Uploaded Fonts list. This deletes all files for that family and removes the font from the system.
 
 **Reserved names:** You cannot use a family name that matches any of the 42 built-in fonts.
+
+### Font Groups
+
+A font group is a named set of fonts — for example *Handwriting* or *Display* — that you pick per template instead of ticking the same fonts on every template.
+
+1. Go to **Product Designer → Fonts**. Under **Font Groups**, type a name in *New group name…* and click **Create Group**.
+2. Tick the fonts that belong in the group. Web-safe, Google and uploaded fonts can all be in a group.
+3. In the template builder, open **Settings → Fonts** and tick the group under **Font groups**. You can still add **Individual fonts** next to it.
+
+Customers can use every font from the ticked groups plus the individual fonts. Groups are read when the designer opens, so **adding a font to a group later makes it available in every template that uses the group** — no need to re-save the templates. Deleting a group leaves the templates' other fonts alone; deleting an uploaded font also removes it from every group.
 
 ### Clip Art Library
 
@@ -610,7 +637,7 @@ These restrictions are communicated to customers via error messages when an uplo
 
 ### Templates vs Design Templates
 
-ProductForge has two distinct concepts:
+Product Designer has two distinct concepts:
 
 - **Templates (Sjablonen):** Define the *product structure* — canvas dimensions, zones, allowed element types, permissions, and pricing. A template says *where* customers can place elements and *what rules* apply. Templates contain no design content.
 
@@ -620,7 +647,7 @@ ProductForge has two distinct concepts:
 
 ### Managing Design Templates
 
-Navigate to **ProductForge → Design Templates** in the WordPress admin menu.
+Navigate to **Product Designer → Design Templates** in the WordPress admin menu.
 
 The list view shows all design templates with columns:
 - **Name** — The template name shown to customers
@@ -649,7 +676,7 @@ The JSON format includes the design template metadata and all view canvas data.
 
 1. Edit a WooCommerce product.
 2. Scroll to the **Product data** section.
-3. Click the **ProductForge** tab.
+3. Click the **Product Designer** tab.
 4. Check **Enable Designer**.
 5. Select a template from the **Template** dropdown (only published templates appear).
 6. Choose a **Display Mode** (Embedded or Modal).
@@ -796,6 +823,62 @@ Surcharges are calculated via `CartSurcharge.php` + `PriceCalculator.php`:
 
 ---
 
+## The Designs Page
+
+**Product Designer → Designs** lists every saved design, newest first: preview, product, who it belongs to (a customer account, a guest session, or nobody), status (*Draft*, *Final*, *Ordered*, *Archived*) and when it was last edited. Filter by status, by proof state, or by the start of the design code.
+
+| Action | What it does |
+|--------|--------------|
+| **Open the design** | Click the product name or thumbnail: the design opens in the designer, in a new tab. *(edit product)* opens the WooCommerce product instead. |
+| **Assign to customer** | Type the customer's user ID, e-mail address or username and click **Assign**. The design moves to their account: they find it under **My account → My designs** and can add it to their cart. **Unassign** takes it back. |
+| **Download: SVG / LightBurn** (Pro) | Production files of this design, also when it was never ordered. They are generated fresh on every click. If the design has no export data yet, the row says so: open it and save it once. |
+| **Delete design** | Removes the design with its thumbnails and export files, after a confirmation. A design that belongs to an order cannot be deleted — the order still refers to it. |
+| **Proof** (Pro) | Send the design to a customer to approve — see [Proofs and Approval](#proofs-and-approval-pro). |
+
+**Designing for a customer.** A design you make on the product page while logged in belongs to *you*. Assign it to the customer before they can see it or add it to their cart; the customer has to be logged in to open it. Or send it as a proof, which needs no account at all. The result of each action is shown on the design's own row.
+
+---
+
+## Proofs and Approval (Pro)
+
+A proof lets a customer look at a design you made for them and approve it — or ask for a change — without opening the designer.
+
+1. Design the product on the product page and save it.
+2. Go to **Product Designer → Designs** and find the design. In the **Proof** column, enter the customer's e-mail address (not needed when the design is assigned to a customer account) and click **Send proof**.
+3. The customer receives *Your proof is ready* with a **View and approve** button. The proof page shows the design, with **View at full size**.
+4. The customer either clicks **Approve and order** — the design goes into their cart and they check out as usual — or **Request a change** with a note of what they would like different.
+5. You get an e-mail either way (*A customer approved their proof* / *A customer asked for a change to their proof*), and the **Proof** column shows the state: *Not sent*, *Waiting for customer*, *Change requested* (with the customer's note) or *Approved*.
+6. To send a new version: open the design via its link, change it, save it, and click **Send again**. The link in the customer's first e-mail keeps working and shows the new version.
+
+**Withdraw** makes the link stop working (the customer sees that the proof is no longer valid).
+
+Good to know:
+- **Approving is not ordering.** The design only becomes *Ordered* when the customer completes the order.
+- The customer needs **no account**, and a design with a proof is never removed by the guest-design cleanup.
+- The three e-mails — *Proof ready* (to the customer), *Proof: approved* and *Proof: change requested* (to you; recipients default to the site's admin address) — are WooCommerce e-mails: switch them on or off and change their texts under **WooCommerce → Settings → E-mails**. With *Proof ready* switched off, **Send proof** still creates the link and shows it on the row, so you can hand it over yourself.
+
+---
+
+## Plugin Settings
+
+**Product Designer → Settings** holds the settings that apply to the whole shop (template settings live in the template builder).
+
+| Setting | What it does |
+|---------|--------------|
+| **Guides** | Links to this guide and to the guide for customers (on GitHub, in English). |
+| **Auto-export on order status** | Generate the design exports automatically when an order reaches this status. Default: *Completed*. |
+| **Default export format** | The format of those automatic exports: PDF, PNG or SVG (Pro); PNG in the free version. |
+| **Guest design retention (days)** | Designs of guests that were never ordered are deleted after this many days, with their thumbnails. Default 30; 0 switches the cleanup off. Ordered designs, designs of logged-in customers and designs with a proof are never deleted. |
+| **Delete data on uninstall** | When on, deleting the plugin removes **all** templates, designs and exports. Leave it off unless you are removing the plugin for good: with it off, everything survives a delete and reinstall. |
+| **E-mail alerts** | E-mail the site's admin address when a critical system check starts failing (checked daily). You get one e-mail per new problem, not one every day. On by default. |
+| **Colour names** | The tint the designer shows for each colour option name — see [Product Color](#product-color). |
+
+Below the settings:
+- **Design statistics (last 30 days)** — designs saved, designs ordered, the conversion between the two, and the products designed most.
+- **System status** — the checks the plugin needs to work: PHP version (8.1 or newer), the PHP *fileinfo* extension, writable upload folders (`pf-thumbnails`, `pf-exports`, `pf-fonts`, `pf-clipart`, `pf-cache`), an SVG-to-PNG converter (`rsvg-convert` or Imagick with SVG support), all 13 database tables, and whether LiteSpeed Cache is active. A critical failure is also shown as a notice on every Product Designer screen, with a link to the details. Reload the page to run the checks again.
+
+---
+
 ## Export System
 
 Exports generate production-ready files from a customer's design. They can be triggered manually from the admin order view or automatically on order status change.
@@ -824,23 +907,40 @@ Inputs are sanitized on write (`enshrined/svg-sanitize` for SVG, PNG magic-byte 
 | **Multi-view** | Separate PNG file per view (`{order}_{side}_{product}.png`); `file_path` stores a comma-separated list |
 | **DPI** | 300 when converting from SVG |
 
-### SVG Export
+### SVG Export (Pro)
 
-| Feature | Detail |
-|---------|--------|
-| **Source** | Pre-rendered SVG (written as-is) or PNG wrapped in an `<svg><image>` container |
-| **Multi-view** | Separate SVG file per view; `file_path` stores a comma-separated list |
-| **Library** | Pure PHP (no external library) |
+There are two SVG variants, made in the customer's browser when the design is saved and stored with the design:
+
+| Variant | Button | What is in it |
+|---------|--------|---------------|
+| **SVG** | *SVG* | Every letter converted to an outline at its exact position and rotation. Opens and cuts the same everywhere; the text is no longer editable. Curved-text guide lines and zone overlays are left out. |
+| **SVG + fonts** | *SVG + fonts* | The text stays text (curved text as text on a path) with the fonts embedded, so you can still edit it. File name ends in `_fonts`. |
+
+Both are in real millimetres (the view's **Real width (mm)**), one file per product side; several sides download as a ZIP. A design saved before 1.11.0 has no vector data yet: open it via its link (Designs page) and save it once.
+
+### LightBurn Export (Pro)
+
+The **LightBurn** button produces a LightBurn project (`.lbrn2`) per product side:
+
+- **Text stays editable** as LightBurn text in its own font, also curved text where LightBurn can bend it the same way. Install the fonts you use on the computer that runs LightBurn.
+- Vector artwork (clip art, SVG uploads) comes in as shapes, at real size from the view's **Real width (mm)**.
+- The product outline is on tool layer **T1**, which LightBurn never sends to the laser — use it to line the design up with the product.
+- **Photos and other raster images are not included** — use the PNG or PDF export for those. Curved text whose shape LightBurn cannot reproduce is left out too. When a design contains photos or unusual curved text, compare the LightBurn file with the PNG export before you engrave.
+- A design saved before 1.11.0 has no LightBurn data yet: open it via its link (Designs page) and save it once.
 
 ### Auto-Export on Order Status
 
 The export system can automatically generate exports when an order reaches a specific status:
 
-- **Trigger status**: Configured via the `pf_export_trigger_status` WordPress option (default: `completed`).
-- **Default format**: Configured via the `pf_export_default_format` option (default: `pdf`).
-- **Behavior**: When an order transitions to the trigger status, all order items with a design hash are exported automatically.
+- **Trigger status**: **Product Designer → Settings → Auto-export on order status** (default: *Completed*; option `sgpd_export_trigger_status`).
+- **Format**: **Default export format** on the same page — PDF, PNG or SVG with Pro, PNG in the free version (option `sgpd_export_default_format`). LightBurn files are made on demand from the order screen, the Designs page or the Production dashboard.
+- **Behavior**: When an order transitions to the trigger status, all order items with a design are exported automatically.
 
-To configure these options, use `wp option update pf_export_trigger_status processing` (for example) via WP-CLI or a custom settings page.
+### Production Dashboard
+
+**Product Designer → Production** lists recent orders that contain designs, filterable by order status and by the last *N* days. A design that contains photos or other raster images is marked *contains raster images* — useful for engraving-only products.
+
+Tick the orders you want and click **Download selection as ZIP**. The ZIP holds every format your licence allows for each design (PNG, and with Pro PDF, SVG and LightBurn). A format that could not be generated for a design does not stop the download: it is listed in `LEESMIJ-ontbrekend.txt` inside the ZIP.
 
 ### Managing Exports
 
@@ -865,7 +965,7 @@ Each order item with a design shows export buttons:
 
 ## Database Reference
 
-ProductForge creates 11 tables (all using InnoDB engine):
+Product Designer creates 13 tables (all using InnoDB engine):
 
 ### wp_pf_templates
 
@@ -954,6 +1054,15 @@ ProductForge creates 11 tables (all using InnoDB engine):
 | file_url | VARCHAR(2048) | URL to uploaded file |
 | format | VARCHAR(10) | woff2, woff, or truetype |
 | created_at | DATETIME | |
+
+
+### wp_pf_font_groups
+
+Font groups (see [Font Groups](#font-groups)): `id`, `name`.
+
+### wp_pf_font_group_members
+
+Which fonts belong to which group, stored as **family names** (web-safe and Google fonts have no row in `wp_pf_fonts`). One row per group and family; deleting a group removes its rows.
 
 ### wp_pf_clipart_collections
 
@@ -1081,7 +1190,7 @@ All endpoints are under the `pf/v1` namespace. Nonce verification via `X-WP-Nonc
 
 ## Security
 
-ProductForge was built as a secure replacement for Fancy Product Designer, which had critical vulnerabilities (CVE-2024-51919: arbitrary file upload/RCE, CVE-2024-51818: SQL injection). Security is a core design principle.
+Product Designer was built as a secure replacement for Fancy Product Designer, which had critical vulnerabilities (CVE-2024-51919: arbitrary file upload/RCE, CVE-2024-51818: SQL injection). Security is a core design principle.
 
 ### SQL Injection Prevention
 All database queries use `$wpdb->prepare()` with parameterized placeholders. Raw SQL interpolation is never used. All database access goes through Repository classes — `$wpdb` is never accessed directly outside `includes/Database/`.
@@ -1162,16 +1271,9 @@ The build produces four entry points:
 
 CSS is output both as JS-injected styles (via Vite) and as separate CSS files (via a `cp` step in the build script) for Safari compatibility.
 
-### Docker Development Environment
+### Local Development
 
-```bash
-docker compose up -d                    # Start WordPress + MariaDB + phpMyAdmin
-docker compose exec wordpress wp ...    # Run WP-CLI commands
-npm run dev                             # Vite dev server (HMR)
-```
-
-- WordPress: http://localhost:8080 (admin / admin)
-- phpMyAdmin: http://localhost:8081
+Any local WordPress install with WooCommerce works: put the plugin folder in `wp-content/plugins/`, run `npm install` and `npm run build`, and activate it. Before trying a new version on a real shop, test it on a copy of that shop.
 
 ---
 

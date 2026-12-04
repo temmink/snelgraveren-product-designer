@@ -20,9 +20,10 @@
 10. [Undo and Redo](#undo-and-redo)
 11. [Ordering](#ordering)
 12. [Changing a Design from Your Cart](#changing-a-design-from-your-cart)
-13. [On a Phone](#on-a-phone)
-14. [Keyboard Shortcuts](#keyboard-shortcuts)
-15. [Troubleshooting](#troubleshooting)
+13. [Approving a Proof](#approving-a-proof)
+14. [On a Phone](#on-a-phone)
+15. [Keyboard Shortcuts](#keyboard-shortcuts)
+16. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -205,6 +206,17 @@ This **updates** the item in your cart — you do not get a second one. If you w
 A design you have already ordered is kept exactly as it was made. You can open it again (for example from **My account → My designs**) and use it as a starting point: when you save, it becomes a **new** design, and the earlier order is not affected.
 
 ---
+
+## Approving a Proof
+
+Sometimes the shop designs your product for you. You then receive an e-mail *Your proof is ready* with a **View and approve** button. You do not need an account.
+
+The link opens your design. **View at full size** shows it larger. Then:
+
+- **Approve and order** — the design goes into your cart. Finish the order as usual; approving alone does not place an order.
+- **Request a change** — describe what you would like different and send it. The shop makes the change and sends you a new proof; the link in your e-mail shows the new version. Changed your mind? You can still approve the current version instead.
+
+If the page says the proof is no longer valid, the shop has withdrawn it — contact them for a new link.
 
 ## On a Phone
 
