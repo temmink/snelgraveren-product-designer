@@ -19,6 +19,7 @@
    - [Zones](#zones)
    - [Layers](#layers)
    - [The Tree Panel](#the-tree-panel)
+   - [Importing a LightBurn File (Pro)](#importing-a-lightburn-file-pro)
 6. [Zone Configuration In-Depth](#zone-configuration-in-depth)
    - [Zone Types](#zone-types)
    - [Boundary Types](#boundary-types)
@@ -269,6 +270,33 @@ The tree panel (Structure tab) shows a hierarchical view of the current view's s
 - **Add layer** — click the + button on a zone to add a new layer (text, image, or SVG).
 - **Delete** — remove a zone or layer.
 - **Add Boundary** — add a new zone to the current view.
+
+### Importing a LightBurn File (Pro)
+
+If you already design your products in LightBurn, you do not have to rebuild them in the template builder: import the LightBurn project and the builder turns it into layers.
+
+1. Open the template and the view (side) the design belongs to.
+2. Click **Import LightBurn** in the bar above the canvas and choose your `.lbrn2` file (LightBurn's own project file — *File → Save*, not an export).
+3. The builder reads the file and shows *Imported successfully*, or *Imported with warnings* followed by what it skipped.
+
+**What you get:**
+
+| In LightBurn | In the template builder |
+|---|---|
+| Text | An editable **text layer**, in the same font when the font is available in the designer. A font that is not available becomes an outline (artwork) instead, and the warning says so. |
+| Vector shapes — paths, rectangles, ellipses | **SVG layers**. A LightBurn group becomes one layer (*Group 1 (5 shapes)*), a loose shape one layer each (*Shape 1*). |
+| PNG images | A **locked background layer** (*Bitmap 1*), uploaded to your Media Library. It is there to line your design up with — it is not shown to the customer as something to edit, not exported to production and not priced. Other image formats are skipped. |
+
+The canvas takes the size of the design, and the view's **Real width (mm)** is set from the file, so the ruler, the minimum font size and the exports use the real size straight away.
+
+**Zones after an import.** When the view has no zones yet, the import creates a zone named **Imported** that holds the layers. It has *no* element types ticked on purpose: it is a container, not the place where customers design (see [Allowed Element Types](#allowed-element-types)). To give customers a real engraving area in the product's shape:
+
+1. Select the vector layer(s) that form the product's outline and click **Use as Boundary** in the canvas toolbar — or create a zone and choose **From layers** as its SVG source.
+2. Open that zone, tick the element types customers may add, and set its behaviour to **Restrict** so their elements stay inside the shape.
+
+Then decide per layer what the customer may change (the lock dots in the tree panel), and save the template.
+
+> **Tip:** keep the design in LightBurn as you want it engraved — real size, real fonts. What you import is what the customer starts from, and the export goes back to LightBurn as a `.lbrn2` file with the text still editable.
 
 ---
 
