@@ -46,6 +46,8 @@ Some shops use the full-screen version on computers as well. **Escape** closes i
 
 ## What You See
 
+![The designer on the product page: the product on the left, the Add tab on the right](images/designer-add.png)
+
 - **The product** — the picture you are designing on. Anything you add appears here.
 - **Size and colour** (only for products that come in several) — see [Choosing Size and Colour](#choosing-size-and-colour).
 - **Front / Back** (only for products with more than one side).
@@ -126,6 +128,8 @@ For these two, click the button and **then click on the product** where the text
 ## Editing an Element
 
 Click an element on the product. The **Edit** tab shows:
+
+![The Edit tab with More options open](images/designer-edit.png)
 
 | Setting | What it does |
 |---------|--------------|
@@ -212,6 +216,8 @@ A design you have already ordered is kept exactly as it was made. You can open i
 Sometimes the shop designs your product for you. You then receive an e-mail *Your proof is ready* with a **View and approve** button. You do not need an account.
 
 The link opens your design. **View at full size** shows it larger. Then:
+
+![A proof as the customer sees it](images/proof-page.png)
 
 - **Approve and order** — the design goes into your cart. Finish the order as usual; approving alone does not place an order.
 - **Request a change** — describe what you would like different and send it. The shop makes the change and sends you a new proof; the link in your e-mail shows the new version. Changed your mind? You can still approve the current version instead.
